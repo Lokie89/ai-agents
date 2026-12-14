@@ -23,7 +23,7 @@ function legacyTarget() {
   write(t, "build.gradle", "// project marker\n");
   // 원본 이력에 있는 오래된 관리 파일
   write(t, "ai-agents/global/models/claude/AGENT.md", "stale\n");
-  write(t, "ai-agents/scripts/ensure-entrypoints.mjs", execFileSync("git", ["-C", sourceRoot, "show", "d2dc8b5:scripts/ensure-entrypoints.mjs"], {encoding: "utf8"}));
+  write(t, "ai-agents/scripts/ensure-entrypoints.mjs", execFileSync("git", ["-C", sourceRoot, "show", "cf6524d:scripts/ensure-entrypoints.mjs"], {encoding: "utf8"}));
   // 원본 이력에 없는 사용자 파일
   write(t, "ai-agents/custom-note.md", "user note\n");
   // 옛 위치의 local 하네스
