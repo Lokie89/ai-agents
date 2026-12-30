@@ -25,7 +25,7 @@
 - 검증: `bash scripts/validate-docs.sh`, `node scripts/validate-harness.mjs`, `node scripts/test-evaluator.mjs`, `git diff --check`를 실행한다.
 - 추가 변경: 사용자가 global/local 샌드박스 정책을 확정했다. global은 원본 저장소에서 사용자만 쓰고 프로젝트로 한 방향으로만 배포하며, 프로젝트 세션은 local에만 쓰고 global로 올리지 않는다. 확인 순서는 global → local이고 충돌하면 local을 따른다. `AGENT.md` `글로벌과 로컬`, 실패 케이스, 검증 체크리스트에 반영했다.
 - 배포 변경: 단일 `scripts/sync.mjs`(+`scripts/lib/sync.mjs`, 회귀 테스트 `scripts/test-sync.mjs`, 대상 `sync-targets.json`)로 기존 부트스트랩 스크립트 3개를 대체했다. 대상의 `ai-agents/`는 읽기 전용 사본으로 덮어쓰고, 루트 진입점은 관리 블록(`@import`)만 갱신하며, 루트 `.claude/`·`.codex/`에 에이전트와 hook을 설치하고, local 하네스는 `docs/agents/`(옛 `ai-agents/local/<project>/`는 이동·경로 수정)로 둔다. 등록된 모든 대상 프로젝트에 적용했고 재실행 시 변경 없음을 확인했다(대상 커밋은 하지 않음).
-- 배포 남은 작업: 프로젝트별 결정과 남은 작업은 각 프로젝트의 local(`docs/agents/`)에 기록한다.
+- 배포 남은 작업: 프로젝트별 결정과 남은 작업은 각 프로젝트의 local(`docs/agents/`)에 기록한다. 이 저장소에는 특정 프로젝트 이름을 남기지 않으며, 동기화 대상 목록 `sync-targets.json`은 커밋하지 않는다(예시: `sync-targets.example.json`).
 - 남은 작업: 없음.
 - 주의 사항: 정책과 무관한 단순 구현 실수는 최소 수정 대상이며, 임시 우회는 사용자 확인과 제거 조건 기록이 있을 때만 허용한다.
 

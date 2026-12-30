@@ -58,7 +58,7 @@ node scripts/test-evaluator.mjs
 
 ## 다른 프로젝트에 적용하기
 
-다른 프로젝트에 이 폴더를 직접 복사하지 않습니다. 이 저장소 세션에서 대상 프로젝트로 한 방향으로 동기화합니다. 대상 목록은 `sync-targets.json`에 있습니다.
+다른 프로젝트에 이 폴더를 직접 복사하지 않습니다. 이 저장소 세션에서 대상 프로젝트로 한 방향으로 동기화합니다. 대상 목록은 `sync-targets.json`에 적습니다. 특정 프로젝트 이름이 들어가므로 이 파일은 커밋하지 않으며, 처음에는 `sync-targets.example.json`을 복사해 만듭니다.
 
 ```sh
 node scripts/sync.mjs --dry-run          # 바뀔 내용과 경고를 먼저 확인
